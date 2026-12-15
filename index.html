@@ -368,21 +368,22 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
 <!-- ============ GALLERY ============ -->
 <section class="view" id="v-gallery">
 <style>
-.gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
-.gtools p{margin:0 auto 0 0;color:var(--soft)}
-.manage{display:none}.managing .manage{display:inline-flex}
-.grid{columns:3 260px;column-gap:18px}
-.ph{break-inside:avoid;margin:0 0 18px;position:relative;border-radius:18px;overflow:hidden;background:var(--mist);animation:enter .5s both}
-.ph button.open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
-.ph img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ph:hover img{transform:scale(1.05)}
-.ph figcaption{padding:10px 14px;font-size:15px;color:var(--soft)}
-.ph .del{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a5753;font-size:22px;cursor:pointer;display:none}
-.managing .ph .del{display:block}
-.drop{border:2px dashed var(--tq);border-radius:24px;padding:48px 24px;text-align:center;background:var(--mist);transition:background .3s,transform .3s}
-.drop svg{width:64px;height:64px;stroke:var(--tq2);margin-bottom:10px;animation:bob 4s ease-in-out infinite}
-.drop h3{margin-bottom:8px}.drop p{margin:0 auto 18px;color:var(--soft)}
-.over{background:light-dark(#dff5f2,#11403d)!important;transform:scale(1.01)}
+.glead{color:var(--soft);margin:0 0 28px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,19vw,250px);gap:16px;
+  grid-template-areas:"a b b e" "a c d e"}
+.bento .ph{position:relative;margin:0;border-radius:24px;overflow:hidden;background:var(--mist);box-shadow:0 22px 40px -30px rgba(10,87,83,.7);opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.bento .ph.in{opacity:1;transform:none}
+.bento .ph:nth-child(1){grid-area:a}.bento .ph:nth-child(2){grid-area:b}.bento .ph:nth-child(3){grid-area:c}.bento .ph:nth-child(4){grid-area:d}.bento .ph:nth-child(5){grid-area:e}
+.bento button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.bento button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;border-radius:24px}
+.bento img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bento .ph:hover img{transform:scale(1.06)}
+.bento figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;pointer-events:none}
+.bento figcaption span{background:rgba(255,255,255,.94);color:#0a5753;font:600 14px Figtree,sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.bento .ph:hover figcaption span{transform:translateY(-3px)}
+.bento .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(6,40,38,.35));pointer-events:none}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,30vw,230px);grid-template-areas:"b b" "a e" "a e" "c d"}}
+@media(max-width:520px){.bento{gap:10px}.bento .ph{border-radius:18px}.bento figcaption{left:8px;bottom:8px}.bento figcaption span{font-size:12px;padding:5px 10px}}
 .box{position:fixed;inset:0;z-index:50;background:rgba(3,30,28,.9);display:none;place-items:center;padding:20px}
 .box.on{display:grid;animation:fade .3s both}
 .box img{max-width:100%;max-height:82vh;border-radius:14px;animation:enter .35s}
@@ -393,13 +394,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
 </style>
 <div class="phead"><div class="wrap"><h1>Inside the practice</h1><p>Meet Dr O'Connor and see where you'll be looked after.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
 <div class="band"><div class="wrap" id="gwrap">
-  <div class="gtools">
-    <p id="gcount"></p>
-    <label class="btn manage" for="file">Add photos</label>
-    <button class="btn ghost manage" id="doneBtn" type="button">Done editing</button>
-  </div>
-  <input type="file" id="file" accept="image/*" multiple hidden>
-  <div id="gbody"></div>
+  <p class="glead rv">Take a look around the practice at 51 Shelton Avenue, Harmelia. Tap any photo to see it bigger.</p>
+  <div class="bento" id="gbody"></div>
 </div></div>
 <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="x" id="bx" aria-label="Close">×</button>
@@ -709,7 +705,6 @@ const views=['home','reviews','gallery','kids','contact'],pill=$('pill'),nav=$('
 let lastCur=null;const movePill=()=>{const a=nav.querySelector('a[aria-current]');if(!a){pill.style.opacity=0;return}pill.style.opacity=1;if(a!==lastCur&&lastCur&&!still){pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop')}lastCur=a;pill.style.left=a.offsetLeft+'px';pill.style.top=a.offsetTop+'px';pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px'};
 const route=()=>{
   const h=location.hash.slice(1);
-  if(h==='manage'){views.forEach(n=>$('v-'+n).classList.toggle('on',n==='gallery'));setCur('gallery');window.scrollTo(0,0);observe();setManage(true);return}
   const v=views.includes(h)?h:'home';
   views.forEach(n=>$('v-'+n).classList.toggle('on',n===v));setCur(v);window.scrollTo(0,0);observe();
 };
@@ -763,46 +758,19 @@ $('quotes').innerHTML=(reviews.length?reviews:Array.from({length:6})).map((r,i)=
   ?`<figure class="qc rv" style="--d:${i*.08}s">${qmark}<div class="stars" aria-label="5 stars">★★★★★</div><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.who)}, Google review, ${esc(r.when)}</figcaption></figure>`
   :`<figure class="qc empty rv" style="--d:${i*.08}s">${qmark}<blockquote>A patient's review will sit here, in their own words.</blockquote><figcaption>Patient name, suburb</figcaption></figure>`).join('');
 
-/* gallery with uploads (stored in this browser for the preview) */
-let photos=[],idx=0,db=null;
-const gwrap=$('gwrap'),gbody=$('gbody'),gcount=$('gcount'),file=$('file');
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('shelton-gallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
-const all=()=>new Promise(res=>{if(!db)return res([]);try{const q=db.transaction('p').objectStore('p').getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>a.t-b.t));q.onerror=()=>res([])}catch(e){res([])}});
-const put=p=>{try{db&&db.transaction('p','readwrite').objectStore('p').put(p)}catch(e){}};
-const delp=id=>{try{db&&db.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}};
-const shrink=f=>new Promise(res=>{const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))};img.onerror=()=>{URL.revokeObjectURL(u);res(null)};img.src=u});
-const managing=()=>gwrap.classList.contains('managing');
-const camera='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>';
-const render=()=>{
-  gcount.textContent=photos.length?`${photos.length} photo${photos.length>1?'s':''}`:'';
-  if(!photos.length){
-    gbody.innerHTML=managing()
-      ?`<div class="drop" id="drop">${camera}<h3>Add your first photos</h3><p>Drag pictures here, or choose them from your computer or phone. Portraits, the waiting room and treatment rooms work well.</p><label class="btn" for="file">Choose photos</label></div>`
-      :`<div class="drop">${camera}<h3>Photos coming soon</h3><p>We're putting together pictures of Dr O'Connor and the practice. Check back shortly.</p></div>`;
-  }else{
-    gbody.innerHTML=`<div class="grid" id="drop">`+photos.map((p,i)=>`<figure class="ph" style="animation-delay:${Math.min(i,10)*.05}s"><button class="open" data-i="${i}" aria-label="View photo ${i+1}"><img src="${p.src}" alt="${esc(p.cap||'Practice photo')}" loading="lazy"></button>${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}<button class="del" data-id="${esc(p.id)}" aria-label="Remove photo">×</button></figure>`).join('')+'</div>';
-  }
-  const d=$('drop');
-  if(d&&managing()){
-    d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});
-    d.addEventListener('dragleave',()=>d.classList.remove('over'));
-    d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');add(e.dataTransfer.files)});
-  }
-};
-const add=async files=>{
-  for(const f of files){if(!f.type.startsWith('image/'))continue;const src=await shrink(f);if(!src)continue;
-    const p={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),src,cap:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' '),t:Date.now()};
-    photos.push(p);put(p)}
-  render();
-};
-file.addEventListener('change',()=>{add(file.files);file.value=''});
-gbody.addEventListener('click',e=>{
-  const del=e.target.closest('.del');if(del){photos=photos.filter(p=>p.id!==del.dataset.id);delp(del.dataset.id);render();return}
-  const o=e.target.closest('.open');if(o)show(+o.dataset.i);
-});
-const setManage=on=>{gwrap.classList.toggle('managing',on);render()};
+/* gallery */
+const photos=[
+  {src:'img/gallery/entrance.jpg',cap:'Our entrance',pos:'50% 40%'},
+  {src:'img/gallery/reception.jpg',cap:'Our friendly reception team',pos:'50% 45%'},
+  {src:'img/gallery/treatment-room.jpg',cap:'A treatment room',pos:'30% 50%'},
+  {src:'img/gallery/dr-oconnor-room.jpg',cap:"Dr O'Connor's room",pos:'60% 50%'},
+  {src:'img/gallery/corridor.jpg',cap:'Inside the practice',pos:'50% 50%'}];
+let idx=0;const gbody=$('gbody');
+gbody.innerHTML=photos.map((p,i)=>`<figure class="ph" style="transition-delay:${i*.08}s"><button type="button" data-i="${i}" aria-label="View photo: ${esc(p.cap)}"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy" style="object-position:${p.pos}"></button><figcaption><span>${esc(p.cap)}</span></figcaption></figure>`).join('');
+const gio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gio.unobserve(e.target)}}),{threshold:.12}):null;
+gbody.querySelectorAll('.ph').forEach(f=>gio?gio.observe(f):f.classList.add('in'));
+gbody.addEventListener('click',e=>{const o=e.target.closest('button[data-i]');if(o)show(+o.dataset.i)});
 $('yr').textContent=new Date().getFullYear();$('yrsSD').textContent=Math.max(21,new Date().getFullYear()-2005);
-$('doneBtn').addEventListener('click',()=>setManage(false));
 
 /* lightbox with swipe */
 const box=$('box'),bimg=$('bimg'),bcap=$('bcap');
@@ -812,8 +780,7 @@ $('bx').addEventListener('click',hide);$('bp').addEventListener('click',()=>show
 box.addEventListener('click',e=>{if(e.target===box)hide()});
 let sx=null;box.addEventListener('pointerdown',e=>sx=e.clientX);box.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)show(idx+(e.clientX<sx?1:-1));sx=null});
 addEventListener('keydown',e=>{if(!box.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
-openDB().then(async d=>{db=d;photos=await all();render()});
-render();
+
 
 /* contact form */
 const form=$('msg'),ok=$('ok');
