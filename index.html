@@ -464,6 +464,9 @@ td.today .star:not(.on){border-color:var(--tq)}
 .track .goal svg{width:28px;height:28px}
 .reward.full .goal{transform:scale(1.18) rotate(-8deg);box-shadow:0 0 0 3px var(--sun)}
 /* certificate */
+@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}
+.cert .wtip{transform-box:fill-box;transform-origin:center;animation:wtw 2.6s ease-in-out infinite}
+@keyframes wtw{50%{transform:scale(.82) rotate(18deg)}}
 .certwrap{perspective:1200px}
 .cert{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 34px 60px -34px rgba(10,87,83,.6),0 2px 6px rgba(10,87,83,.12);transform:rotate(-1.4deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .certwrap:hover .cert{transform:rotate(0) scale(1.015)}
@@ -841,14 +844,16 @@ const seal=(cx,cy)=>{let p='';for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r=i%2
 /* certificate */
 const cname=$('cname'),cdate=$('cdate');cdate.value=iso(today);
 const toothVal=()=>(document.querySelector('input[name=ctooth]:checked')||{value:'a tooth'}).value;
-const certSVG=(font)=>{
+const star5=(cx,cy,R,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+const certSVG=(font,fontData)=>{
   const n=esc(cname.value.trim()||'Your name here'),t=esc(toothVal());
   let d='';if(cdate.value){const [y,m,dd]=cdate.value.split('-').map(Number);d=esc(fmt(new Date(y,m-1,dd)))}
-  const serif=font?'Young Serif, Georgia, serif':'Georgia, serif',sans=font?'Figtree, Arial, sans-serif':'Arial, Helvetica, sans-serif';
+  const serif=font?'Young Serif, Georgia, serif':'Georgia, serif',sans=font?'Figtree, Arial, sans-serif':'Arial, Helvetica, sans-serif',script="'Great Vibes', 'Brush Script MT', cursive";
   const nameSize=n.length>16?60:n.length>11?70:80;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
   <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a5753"/><stop offset="1" stop-color="#12a39b"/></linearGradient>
   <clipPath id="cc"><rect x="34" y="34" width="1132" height="782" rx="30"/></clipPath></defs>
+  ${fontData?`<style>@font-face{font-family:'Great Vibes';src:url(data:font/woff2;base64,${fontData}) format('woff2')}</style>`:''}
   <rect width="1200" height="850" fill="#ffffff"/>
   <rect x="34" y="34" width="1132" height="782" rx="30" fill="#fbfefd"/>
   <g clip-path="url(#cc)">
@@ -867,9 +872,19 @@ const certSVG=(font)=>{
   ${spk(282,474,12,'#f6c453')}${spk(918,474,12,'#f6c453')}
   <text x="600" y="526" text-anchor="middle" font-family="${sans}" font-size="28" fill="#1b3432">lost ${t}${d?' on '+d:''}</text>
   <text x="600" y="566" text-anchor="middle" font-family="${sans}" font-size="28" fill="#1b3432">and was very, very brave!</text>
-  <text x="270" y="712" text-anchor="middle" font-family="${serif}" font-size="38" fill="#0a5753" font-style="italic">The Tooth Fairy</text>
-  <path d="M140 730 H400" stroke="#0a5753" stroke-width="2"/>
-  <text x="270" y="762" text-anchor="middle" font-family="${sans}" font-size="18" letter-spacing="3" fill="#557371">SIGNED</text>
+  <path d="M492 636 C 430 586, 300 588, 196 642" stroke="#f6c453" stroke-width="4" fill="none" stroke-dasharray="0.1 11" stroke-linecap="round"/>
+  ${spk(330,598,9,'#f6c453')}${spk(232,622,7,'#9fe0da')}${spk(412,602,6,'#9fe0da')}
+  <text x="262" y="714" text-anchor="middle" font-family="${script}" font-size="56" fill="#0a5753" transform="rotate(-5 262 714)">The Tooth Fairy</text>
+  <path d="M92 744 C 170 726, 300 754, 398 732 C 428 725, 446 712, 433 704 C 421 698, 405 712, 421 722 C 437 732, 458 728, 470 720" stroke="#0a5753" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <text x="250" y="780" text-anchor="middle" font-family="${sans}" font-size="15" font-weight="700" letter-spacing="3" fill="#557371">HEAD TOOTH COLLECTOR</text>
+  <g>
+    <line x1="452" y1="784" x2="492" y2="662" stroke="#0a5753" stroke-width="10" stroke-linecap="round"/>
+    <line x1="485" y1="683" x2="490" y2="668" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="456" y1="772" x2="461" y2="757" stroke="#f6c453" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="496" cy="640" r="34" fill="#f6c453" opacity=".22"/>
+    <g class="wtip"><path d="${star5(496,640,27,11)}" fill="#f6c453" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/></g>
+    ${spk(534,612,10,'#f6c453')}${spk(462,606,7,'#f6c453')}${spk(538,668,6,'#9fe0da')}
+  </g>
   ${seal(600,686)}
   ${logoMark(812,684,1.3,'#12a39b')}
   <text x="886" y="718" font-family="${serif}" font-size="26" fill="#0a5753">Dr Cuan O'Connor</text>
@@ -889,7 +904,8 @@ const save=async(svg,name,msgEl)=>{
     if(dl){try{await dl.save({filename:name,data:blob});msgEl.textContent='Saved. Print it out and enjoy!'}catch(e){msgEl.textContent=e&&e.code==='declined'?'Download cancelled.':'Downloading isn\'t available here. Try on the live website.'}return}
     const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msgEl.textContent='Downloaded. Print it out and enjoy!'}
   catch(e){msgEl.textContent='Something went wrong making the file. Please try again.'}};
-$('kdlCert').addEventListener('click',()=>save(certSVG(false),`tooth-fairy-certificate${cname.value.trim()?'-'+cname.value.trim().replace(/[^\w]+/g,'-'):''}.png`,$('kmsg2')));
+let gvData=null;const getGV=async()=>{if(gvData)return gvData;try{const b=await (await fetch('fonts/great-vibes.woff2')).arrayBuffer();let bin='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));gvData=btoa(bin)}catch(e){}return gvData};
+$('kdlCert').addEventListener('click',async()=>save(certSVG(false,await getGV()),`tooth-fairy-certificate${cname.value.trim()?'-'+cname.value.trim().replace(/[^\w]+/g,'-'):''}.png`,$('kmsg2')));
 const chartSVG=()=>{const n=esc(kname.value.trim());const W=1240,H=877,cw=136,ch=152,x0=190,y0=350;
   const star='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z';
   let g='';DAYS.forEach((d,c)=>{const cx=x0+c*cw+cw/2;g+=`<rect x="${cx-50}" y="${y0-58}" width="100" height="42" rx="21" fill="#eef9f8"/><text x="${cx}" y="${y0-29}" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#0a5753">${d}</text>`});
