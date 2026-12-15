@@ -25,7 +25,7 @@
  "alternateName": "O' Connor C S",
  "description": "Dr Cuan O'Connor is a gentle family dentist at Shelton Dental Clinic, 51 Shelton Avenue, Harmelia, Germiston, serving Germiston and Edenvale. Check-ups, fillings, children's dentistry and whitening.",
  "url": "https://drcuanoconnor.co.za/",
- "image": "https://drcuanoconnor.co.za/og-image.png",
+ "image": ["https://drcuanoconnor.co.za/dr-cuan-oconnor.jpg", "https://drcuanoconnor.co.za/og-image.png"],
  "telephone": "+27113923197",
  "email": "reception@sheltondental.co.za",
  "address": {
@@ -219,6 +219,42 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
   </div>
   <span class="hint">Give the tooth a tap</span>
   <svg class="smile" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140 L0 0 Q720 150 1440 0 L1440 140 Z"/></svg>
+</div>
+
+<style>
+.meet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;background:var(--mist);border-radius:36px;padding:clamp(22px,4vw,48px)}
+.meet .ph{position:relative;isolation:isolate;max-width:380px;width:100%;justify-self:center}
+.meet .ph img{display:block;width:100%;aspect-ratio:9/10;object-fit:cover;object-position:50% 20%;border-radius:28px;box-shadow:0 30px 50px -30px rgba(10,87,83,.6);transform:rotate(-2deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.meet .ph:hover img{transform:rotate(0) scale(1.02)}
+.meet .ph::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:28px;background:var(--tq);opacity:.18;z-index:-1}
+.meet .ph svg{position:absolute;width:38px;right:-12px;top:-12px;fill:var(--sun);animation:tw 2.6s ease-in-out infinite}
+.meet .kick{display:inline-block;font:600 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tq2);background:var(--bg);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.meet h2{margin-bottom:18px}
+.meet h2 small{display:block;font:500 17px Figtree,sans-serif;color:var(--soft);margin-top:8px}
+.meet p{color:var(--ink)}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px;padding:0;list-style:none}
+.creds li{background:var(--bg);border-radius:18px;padding:12px 16px;display:grid;line-height:1.25}
+.creds b{font:400 22px "Young Serif",serif;color:var(--deep)}
+.creds span{font-size:14px;color:var(--soft)}
+@keyframes tw{50%{transform:scale(.55) rotate(45deg);opacity:.6}}
+@media(max-width:760px){.meet .wrap{grid-template-columns:1fr}.meet .ph{max-width:300px}}
+</style>
+<div class="band meet" id="meet">
+  <div class="wrap">
+    <div class="ph rv"><img src="dr-cuan-oconnor.jpg" alt="Dr Cuan O'Connor in his Shelton Dental shirt" width="555" height="616" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg></div>
+    <div>
+      <span class="kick rv">Meet your dentist</span>
+      <h2 class="rv">Dr Cuan O'Connor<small>BDS (Wits) · Family dentist</small></h2>
+      <p class="rv">Dr Cuan O'Connor (pronounced &ldquo;Q&#8209;in&rdquo;) qualified as a dentist in 2002, earning his Bachelor of Dental Surgery (BDS) at the University of the Witwatersrand.</p>
+      <p class="rv">He has been part of the team at Shelton Dental in Harmelia, Germiston, since 2005, looking after families from Germiston, Edenvale and the surrounding suburbs.</p>
+      <ul class="creds rv">
+        <li><b>Wits</b><span>BDS graduate</span></li>
+        <li><b>2002</b><span>Qualified as a dentist</span></li>
+        <li><b><span id="yrsSD" style="font:inherit;color:inherit">21</span> years</b><span>At Shelton Dental, since 2005</span></li>
+      </ul>
+      <a class="btn" href="#contact">Book with Dr Cuan</a>
+    </div>
+  </div>
 </div>
 
 <style>
@@ -784,7 +820,7 @@ gbody.addEventListener('click',e=>{
   const o=e.target.closest('.open');if(o)show(+o.dataset.i);
 });
 const setManage=on=>{gwrap.classList.toggle('managing',on);render()};
-$('yr').textContent=new Date().getFullYear();
+$('yr').textContent=new Date().getFullYear();$('yrsSD').textContent=Math.max(21,new Date().getFullYear()-2005);
 $('doneBtn').addEventListener('click',()=>setManage(false));
 
 /* lightbox with swipe */
