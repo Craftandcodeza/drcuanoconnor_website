@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr Cuan O'Connor | Family Dentist in Harmelia, Germiston, Edenvale &amp; the East Rand</title>
 <meta name="description" content="Dr Cuan O'Connor (Dr O'Connor) is a friendly family dentist at Shelton Dental, 51 Shelton Avenue, Harmelia, Germiston. Gentle care for adults and children from Germiston, Edenvale, Eastleigh, Edenglen, Dowerglen, Hurlyvale and the East Rand.">
-<meta name="keywords" content="dentist Harmelia, dentist Germiston, dentist Edenvale, dentist East Rand, family dentist, Shelton Dental, Shelton, Dr O'Connor, Dr Oconnor, Dr Oconner, Cuan O'Connor, Cuan Oconnor, Dr Cuan O'Connor, Eastleigh dentist, Edenglen dentist, Dowerglen dentist, Hurlyvale dentist, friendly dentist, child dentist, children's dentist">
+<meta name="keywords" content="dentist Harmelia, dentist Germiston, dentist Edenvale, dentist East Rand, family dentist, Shelton Dental, Shelton, Dr O'Connor, Dr Oconnor, Dr Oconner, Cuan O'Connor, Cuan Oconnor, Dr Cuan O'Connor, Eastleigh dentist, Edenglen dentist, Dowerglen dentist, Hurlyvale dentist, friendly dentist, child dentist, children's dentist, autism friendly dentist, dentist for autistic children">
 <link rel="canonical" href="https://drcuanoconnor.co.za/">
 <meta name="theme-color" content="#12a39b">
 <meta property="og:type" content="website">
@@ -99,7 +99,8 @@
   "Check-ups and cleaning",
   "Fillings and crowns",
   "Teeth whitening",
-  "Extractions"
+  "Extractions",
+  "Dental care for children and adults with autism"
  ]
 }
 </script>
@@ -304,7 +305,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
     <div>
       <p class="rv">Dr Cuan O'Connor looks after families from Germiston, Edenvale and surrounding suburbs. Appointments are unhurried, and you'll always have a clear understanding of what is being done.</p>
       <ul class="facts">
-        <li class="rv" style="--d:.05s"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.6 12 21 12 21z"/></svg><div><b>Good with nervous patients</b><span>Children and anxious adults are welcome, and treatment will progress at your pace.</span></div></li>
+        <li class="rv" style="--d:.05s"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.6 12 21 12 21z"/></svg><div><b>Good with nervous patients</b><span>Children and anxious adults are welcome, and treatment will progress at your pace. Patient, gentle care for children and adults with autism.</span></div></li>
         <li class="rv" style="--d:.15s"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Time to talk things through</b><span>No rushing. Ask anything, and get a plain answer.</span></div></li>
         <li class="rv" style="--d:.25s"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>51 Shelton Avenue, Harmelia</b><span>Easy to reach from Germiston, Edenvale, Eastleigh, Edenglen, Dowerglen, Hurlyvale and the rest of the East Rand.</span></div></li>
       </ul>
@@ -760,7 +761,7 @@ const ico={
 const svcs=[
   ['check','Check-ups and cleaning','Every six months','A thorough exam, a scale and polish to remove tartar, and tips to keep your teeth healthy between visits.'],
   ['fill','Fillings and crowns','Repairs that blend in','Tooth-coloured fillings for small holes, and crowns or bridges to protect and rebuild teeth that are badly broken or worn.'],
-  ['kid',"Children's dentistry",'Friendly from day one','Gentle first visits, fissure sealants to protect back teeth, and fun ways to build brushing habits that last.'],
+  ['kid',"Children's dentistry",'Friendly from day one','Gentle first visits, fissure sealants to protect back teeth, and fun ways to build brushing habits that last. Children with autism are welcome, with extra time and a calm, step-by-step approach.'],
   ['white','Teeth whitening','Brighter, safely','Dentist-supervised whitening, including in-chair bleaching, custom home bleaching kits and universal bleaching kits.'],
   ['ext','Extractions','Including some wisdom teeth','When a tooth can\'t be saved, it is removed carefully, with plenty of numbing and clear aftercare advice.']];
 $('svc').innerHTML=svcs.map(([k,t,s,m],i)=>`<div class="card rv" style="--d:${i*.06}s"><button type="button" aria-expanded="false" aria-controls="sv${i}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg></span><span><h3>${t}</h3><span class="sub">${s}</span></span><span class="pl" aria-hidden="true"></span></button><div class="more" id="sv${i}"><div><p>${m}</p></div></div></div>`).join('');
