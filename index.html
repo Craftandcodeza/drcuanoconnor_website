@@ -80,7 +80,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, kind, playful enough for kids, trustworthy for grandparents.
-   IDEA: the smile. The turquoise hero's lower edge curves into a smile as the page opens; bubbles rise like mouthwash.
+   IDEA: the smile. The turquoise hero's lower edge curves into a smile as the page opens.
    PICTURE: a large white line-drawn tooth that draws itself, floats, and tilts toward the cursor; sparkles twinkle.
    COLOUR and TYPE: turquoise #12A39B and lagoon #0A5753 on white, sunny #F6C453 for small highlights; Young Serif + Figtree.
    LAYOUT: full-width turquoise bands framing quiet white sections; four views on the hash, with a brushing timer and check-up planner as the play. */
@@ -168,20 +168,16 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
 .tooth .shine{transform-box:fill-box;animation:shine 6s 3.5s ease-in-out infinite}
 @keyframes shine{0%,70%,100%{opacity:.7}80%{opacity:1}}
 @keyframes twinkle{50%{transform:scale(.6) rotate(45deg);opacity:.6}}
-.bubbles{position:absolute;inset:0;z-index:1;pointer-events:none}
-.bubbles i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.45),rgba(255,255,255,.05) 60%);animation:rise linear infinite}
-@keyframes rise{to{transform:translate(var(--x),-110vh)}}
 .smile{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,10vw,140px);z-index:3;display:block}
 .smile path{fill:var(--bg);d:path("M0 140 L0 60 Q720 60 1440 60 L1440 140 Z");animation:grin 1.4s 1.6s cubic-bezier(.5,0,.2,1) forwards}
 .hint{position:absolute;right:max(5vw,18px);bottom:clamp(80px,11vw,150px);z-index:4;font-size:14px;color:rgba(255,255,255,.8);opacity:0;animation:fade 1s 3.5s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 @keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-40deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes grin{to{d:path("M0 140 L0 0 Q720 150 1440 0 L1440 140 Z")}}
-@media (prefers-reduced-motion:reduce){.hero h1 .w,.hero .lede,.hero .acts,.tooth .fill,.tooth .spark,.hint{opacity:1;transform:none}.tooth .outline{stroke-dashoffset:0}.smile path{d:path("M0 140 L0 0 Q720 150 1440 0 L1440 140 Z")}.bubbles{display:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .w,.hero .lede,.hero .acts,.tooth .fill,.tooth .spark,.hint{opacity:1;transform:none}.tooth .outline{stroke-dashoffset:0}.smile path{d:path("M0 140 L0 0 Q720 150 1440 0 L1440 140 Z")}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:220px;order:-1;margin:0 auto -10px}.hero .acts{padding-bottom:100px}.hint{display:none}}
 </style>
 <div class="hero" id="hero">
-  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <h1 id="h1">Gentle dentistry for the whole family.</h1>
@@ -273,50 +269,6 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
   </div>
 </div>
 
-<style>
-.brush .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.brush .lead{color:var(--soft)}
-.dial{position:relative;width:min(100%,380px);aspect-ratio:1;justify-self:center}
-.dial svg{width:100%;height:100%;display:block}
-.dial .q{fill:var(--mist);stroke:var(--bg);stroke-width:6;transition:fill .4s}
-.dial .q.now{fill:var(--tq);animation:pulse 1s ease-in-out infinite}
-.dial .q.done{fill:light-dark(#9fe0da,#1e6f69)}
-@keyframes pulse{50%{opacity:.8}}
-.dial .ring{fill:none;stroke:var(--sun);stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:200px 200px;transition:stroke-dashoffset .25s linear}
-.dial .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
-.dial .t{font:400 clamp(44px,8vw,64px)/1 "Young Serif",serif;color:var(--deep);font-variant-numeric:tabular-nums}
-.dial .m{font-size:15px;color:var(--soft);max-width:14ch;margin:6px auto 0}
-.brush .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.brush .say{min-height:3.2em;font-size:19px;color:var(--deep);font-weight:600}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.4s cubic-bezier(.3,.6,.6,1) forwards}
-@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
-@media(max-width:760px){.brush .wrap{grid-template-columns:1fr}}
-</style>
-<div class="band brush" id="brush">
-  <div class="wrap">
-    <div>
-      <h2 class="rv">Two minutes, four corners.</h2>
-      <p class="rv lead">Kids (and grown-ups) often stop brushing too soon. Press start and brush each part of your mouth for 30 seconds while the timer counts you round. For brushing charts and more, visit the <a href="#kids">kids' corner</a>.</p>
-      <p class="say" id="say" aria-live="polite">Ready when you are.</p>
-      <div class="ctl">
-        <button class="btn" id="bgo" type="button">Start brushing</button>
-        <button class="btn ghost" id="breset" type="button">Reset</button>
-      </div>
-    </div>
-    <div class="dial rv">
-      <svg viewBox="0 0 400 400" aria-hidden="true">
-        <path class="q" data-q="0" d="M200 200 L200 30 A170 170 0 0 0 30 200 Z"/>
-        <path class="q" data-q="1" d="M200 200 L370 200 A170 170 0 0 0 200 30 Z"/>
-        <path class="q" data-q="2" d="M200 200 L200 370 A170 170 0 0 0 370 200 Z"/>
-        <path class="q" data-q="3" d="M200 200 L30 200 A170 170 0 0 0 200 370 Z"/>
-        <circle cx="200" cy="200" r="110" fill="var(--bg)"/>
-        <circle class="ring" id="ring" cx="200" cy="200" r="188" stroke-dasharray="1181" stroke-dashoffset="1181"/>
-      </svg>
-      <div class="mid"><div class="t" id="tm">2:00</div><div class="m" id="tq">Top left first</div></div>
-    </div>
-  </div>
-</div>
 
 <style>
 .plan{background:var(--hero);color:#fff;position:relative;overflow:hidden}
@@ -381,7 +333,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
 .qc.empty blockquote{color:var(--soft);font-size:18px}
 .rnote{margin:26px 0 0;font-size:14px;color:var(--soft)}
 </style>
-<div class="phead"><div class="bubbles sm" aria-hidden="true"></div><div class="wrap"><h1>What our patients say</h1><p>Kind words from the families we look after.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
+<div class="phead"><div class="wrap"><h1>What our patients say</h1><p>Kind words from the families we look after.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
 <style>
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-bottom:32px;padding:22px 26px;border-radius:24px;background:var(--mist)}
 .score b{font:400 52px/1 "Young Serif",serif;color:var(--deep)}
@@ -422,7 +374,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
 .box .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0a5753;font-size:22px;cursor:pointer}
 .box .pv{left:14px}.box .nx{right:14px}
 </style>
-<div class="phead"><div class="bubbles sm" aria-hidden="true"></div><div class="wrap"><h1>Inside the practice</h1><p>Meet Dr O'Connor and see where you'll be looked after.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
+<div class="phead"><div class="wrap"><h1>Inside the practice</h1><p>Meet Dr O'Connor and see where you'll be looked after.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
 <div class="band"><div class="wrap" id="gwrap">
   <div class="gtools">
     <p id="gcount"></p>
@@ -488,13 +440,13 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
 @media(max-width:860px){.kgrid{grid-template-columns:1fr}}
 @media(max-width:420px){.ctab{border-spacing:3px}.ctab th{font-size:12px}.ctab th.rh{width:3.6em}}
 </style>
-<div class="phead kidhead"><div class="bubbles sm" aria-hidden="true"></div><div class="wrap"><h1>Kids' corner <span class="bounce" aria-hidden="true">✦</span></h1><p>Fun ways to make brushing a habit, and a little reward for every wobbly tooth.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
+<div class="phead kidhead"><div class="wrap"><h1>Kids' corner <span class="bounce" aria-hidden="true">✦</span></h1><p>Fun ways to make brushing a habit, and a little reward for every wobbly tooth.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
 <div class="band"><div class="wrap">
   <nav class="ktabs" aria-label="Kids' corner sections">
     <a href="#kchart" data-jump>Brushing chart</a>
     <a href="#kcert" data-jump>Tooth fairy certificate</a>
     <a href="#kfacts" data-jump>Tooth facts</a>
-    <a href="#brush">Brushing timer</a>
+    <a href="#brush" data-jump>Brushing timer</a>
   </nav>
 
   <div class="kgrid" id="kchart">
@@ -540,6 +492,51 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--tq2)}
       <button class="flip rv" type="button" style="--d:.16s"><span class="in"><span class="f">How many teeth do grown-ups have?<small>Tap to find out</small></span><span class="b"><b>32</b>Most adults have 32 teeth, including four wisdom teeth at the very back.</span></span></button>
     </div>
   </div>
+
+  <style>
+.brush .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.brush .lead{color:var(--soft)}
+.dial{position:relative;width:min(100%,380px);aspect-ratio:1;justify-self:center}
+.dial svg{width:100%;height:100%;display:block}
+.dial .q{fill:var(--mist);stroke:var(--bg);stroke-width:6;transition:fill .4s}
+.dial .q.now{fill:var(--tq);animation:pulse 1s ease-in-out infinite}
+.dial .q.done{fill:light-dark(#9fe0da,#1e6f69)}
+@keyframes pulse{50%{opacity:.8}}
+.dial .ring{fill:none;stroke:var(--sun);stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:200px 200px;transition:stroke-dashoffset .25s linear}
+.dial .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.dial .t{font:400 clamp(44px,8vw,64px)/1 "Young Serif",serif;color:var(--deep);font-variant-numeric:tabular-nums}
+.dial .m{font-size:15px;color:var(--soft);max-width:14ch;margin:6px auto 0}
+.brush .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.brush .say{min-height:3.2em;font-size:19px;color:var(--deep);font-weight:600}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.4s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+@media(max-width:760px){.brush .bgrid{grid-template-columns:1fr}}
+</style>
+  <div class="brush" id="brush" style="margin-top:clamp(56px,7vw,96px);scroll-margin-top:110px">
+   <div class="bgrid">
+    <div>
+      <h2 class="rv">Two minutes, four corners.</h2>
+      <p class="rv lead">Kids (and grown-ups) often stop brushing too soon. Press start and brush each part of your mouth for 30 seconds while the timer counts you round.</p>
+      <p class="say" id="say" aria-live="polite">Ready when you are.</p>
+      <div class="ctl">
+        <button class="btn" id="bgo" type="button">Start brushing</button>
+        <button class="btn ghost" id="breset" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="dial rv">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path class="q" data-q="0" d="M200 200 L200 30 A170 170 0 0 0 30 200 Z"/>
+        <path class="q" data-q="1" d="M200 200 L370 200 A170 170 0 0 0 200 30 Z"/>
+        <path class="q" data-q="2" d="M200 200 L200 370 A170 170 0 0 0 370 200 Z"/>
+        <path class="q" data-q="3" d="M200 200 L30 200 A170 170 0 0 0 200 370 Z"/>
+        <circle cx="200" cy="200" r="110" fill="var(--bg)"/>
+        <circle class="ring" id="ring" cx="200" cy="200" r="188" stroke-dasharray="1181" stroke-dashoffset="1181"/>
+      </svg>
+      <div class="mid"><div class="t" id="tm">2:00</div><div class="m" id="tq">Top left first</div></div>
+    </div>
+   </div>
+  </div>
 </div></div>
 </section>
 
@@ -577,7 +574,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--tq);outline:none;box-
 .ok.on{display:block;animation:enter .4s}
 @media(max-width:800px){.cgrid{grid-template-columns:1fr}}
 </style>
-<div class="phead"><div class="bubbles sm" aria-hidden="true"></div><div class="wrap"><h1>Visit or get in touch</h1><p>Call, send a message, or pop in. We're happy to help.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
+<div class="phead"><div class="wrap"><h1>Visit or get in touch</h1><p>Call, send a message, or pop in. We're happy to help.</p></div><svg class="edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 0 Q720 60 1440 0 L1440 50Z" fill="var(--bg)"/></svg></div>
 <div class="band"><div class="wrap cgrid">
   <div>
     <dl class="dl">
@@ -659,10 +656,6 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* headline words */
 const h1=$('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 
-/* bubbles */
-const fill=(el,n)=>{el.innerHTML=Array.from({length:n},()=>{const s=8+Math.random()*34;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;--x:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s"></i>`}).join('')};
-fill($('bubbles'),18);document.querySelectorAll('.bubbles.sm').forEach(b=>fill(b,8));
-
 /* tooth tilt + hop */
 const tooth=$('tooth'),hero=$('hero');
 hero.addEventListener('pointermove',e=>{if(still)return;const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tooth.style.transform=`rotateY(${x*24}deg) rotateX(${-y*16}deg)`});
@@ -677,7 +670,7 @@ const views=['home','reviews','gallery','kids','contact'],pill=$('pill'),nav=$('
 const movePill=()=>{const a=nav.querySelector('a[aria-current]');if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.top=a.offsetTop+'px';pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px'};
 const route=()=>{
   const h=location.hash.slice(1);
-  if(h==='brush'){if(!$('v-home').classList.contains('on')){views.forEach(n=>$('v-'+n).classList.toggle('on',n==='home'))}setCur('home');$('brush').scrollIntoView();observe();return}
+  if(h==='brush'){views.forEach(n=>$('v-'+n).classList.toggle('on',n==='kids'));setCur('kids');$('brush').scrollIntoView();observe();return}
   const v=views.includes(h)?h:'home';
   views.forEach(n=>$('v-'+n).classList.toggle('on',n===v));setCur(v);window.scrollTo(0,0);observe();
 };
